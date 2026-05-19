@@ -1,6 +1,6 @@
-# 📚 README - Sistem Informasi Koperasi Sekolah (SiKopel)
+# 📚 README - Sistem Informasi Koperasi Sekolah (Koperasi Sekolah)
 
-> **Panduan lengkap untuk mahasiswa pemula NetBeans** — memahami struktur project Java desktop, arsitektur layered, JDBC, Swing GUI, dan alur aplikasi koperasi dari nol sampai bisa jalan.
+> **Panduan lengkap NetBeans** — memahami struktur project Java desktop, arsitektur layered, JDBC, Swing GUI, dan alur aplikasi koperasi dari nol sampai bisa jalan.
 
 ---
 
@@ -31,7 +31,7 @@
 
 ## 1. DESKRIPSI APLIKASI
 
-**SiKopel (Sistem Informasi Koperasi Sekolah)** adalah aplikasi **desktop** berbasis Java yang digunakan untuk mengelola operasional koperasi sekolah secara digital. Aplikasi ini menangani:
+**Koperasi Sekolah (Sistem Informasi Koperasi Sekolah)** adalah aplikasi **desktop** berbasis Java yang digunakan untuk mengelola operasional koperasi sekolah secara digital. Aplikasi ini menangani:
 
 | Fitur Utama | Deskripsi |
 |---|---|
@@ -918,4 +918,4 @@ Semoga README ini membantu pemahaman. Selamat belajar!
 
 ---
 
-**Dibuat untuk pembelajaran mahasiswa. Project: SiKopel (Sistem Informasi Koperasi Sekolah).**
+**Dibuat untuk pembelajaran mahasiswa. Project: Koperasi Sekolah (Sistem Informasi Koperasi Sekolah).**
