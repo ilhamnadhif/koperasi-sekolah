@@ -1,0 +1,1630 @@
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+SISTEM INFORMASI KOPERASI SEKOLAH
+Versi 1.4 - Final Sederhana untuk Proyek Kuliah
+
+=====================================================================
+1. INFORMASI DOKUMEN
+=====================================================================
+
+Nama Produk        : Sistem Informasi Koperasi Sekolah
+Platform           : Desktop Application
+Bahasa Pemrograman : Java
+Framework GUI      : Java Swing
+Database           : MySQL melalui XAMPP
+IDE                : NetBeans
+Tipe Sistem        : Multi User / Multi Role
+Target Penggunaan  : Proyek kuliah, berjalan lokal, tidak untuk production
+Versi Dokumen      : 1.4
+Tanggal            : 18 Mei 2026
+
+
+=====================================================================
+2. LATAR BELAKANG
+=====================================================================
+
+Koperasi sekolah membutuhkan aplikasi sederhana untuk membantu pengelolaan data dan transaksi koperasi.
+
+Aplikasi ini dibuat sebagai proyek kuliah, sehingga fokus utama sistem adalah:
+1. Mudah dipahami.
+2. Mudah digunakan.
+3. Struktur database jelas.
+4. Fitur tidak terlalu kompleks.
+5. Cocok diimplementasikan menggunakan Java Swing, NetBeans, MySQL, dan XAMPP.
+
+Sistem ini digunakan untuk mengelola:
+1. Login multi role.
+2. Data barang.
+3. Data anggota.
+4. Data supplier.
+5. Data user.
+6. Transaksi penjualan barang.
+7. Transaksi pembelian barang dari supplier.
+8. Update stok otomatis.
+9. Simpanan anggota.
+10. Pinjaman anggota.
+11. Approval simpanan dan pinjaman oleh admin.
+12. Laporan penjualan.
+13. Laporan pembelian.
+14. Laporan anggota.
+15. Laporan supplier.
+16. Laporan stok.
+
+Catatan penting:
+Laporan barang tidak dibuat sebagai laporan terpisah.
+Laporan barang digabung ke dalam Laporan Stok.
+Dengan demikian, data barang dan jumlah stok ditampilkan dalam satu laporan yang sama.
+
+
+=====================================================================
+3. TUJUAN SISTEM
+=====================================================================
+
+Tujuan utama sistem adalah membangun aplikasi koperasi sekolah yang mampu:
+
+1. Menyediakan login untuk Admin, Kasir, Anggota, dan Supplier.
+2. Membatasi menu berdasarkan role pengguna.
+3. Mengelola data barang koperasi.
+4. Mengelola data anggota koperasi.
+5. Mengelola data supplier.
+6. Mengelola data user.
+7. Mencatat transaksi penjualan barang.
+8. Mencatat transaksi pembelian barang dari supplier.
+9. Mengurangi stok otomatis saat terjadi penjualan.
+10. Menambah stok otomatis saat terjadi pembelian.
+11. Mengelola pengajuan simpanan sukarela anggota.
+12. Mengelola pengajuan pinjaman anggota.
+13. Memungkinkan admin menyetujui atau menolak simpanan.
+14. Memungkinkan admin menyetujui atau menolak pinjaman.
+15. Menampilkan riwayat simpanan dan pinjaman.
+16. Menampilkan laporan penjualan.
+17. Menampilkan laporan pembelian.
+18. Menampilkan laporan anggota.
+19. Menampilkan laporan supplier.
+20. Menampilkan laporan stok yang juga memuat data barang.
+
+
+=====================================================================
+4. BATASAN SISTEM
+=====================================================================
+
+Karena aplikasi ini dibuat untuk proyek kuliah dan tidak digunakan di production, maka beberapa fitur dibuat sederhana.
+
+Batasan sistem:
+1. Sistem berjalan di satu komputer lokal.
+2. Database menggunakan MySQL dari XAMPP.
+3. Tidak perlu skenario banyak komputer dalam jaringan LAN.
+4. Tidak perlu backup database dari aplikasi.
+5. Tidak perlu export PDF.
+6. Tidak perlu export Excel.
+7. Tidak perlu cetak struk penjualan.
+8. Tidak perlu fitur pembatalan penjualan.
+9. Tidak perlu fitur pembatalan pembelian.
+10. Tidak perlu fitur cicilan pinjaman.
+11. Tidak perlu fitur bunga pinjaman.
+12. Tidak perlu fitur tenor pinjaman.
+13. Tidak perlu fitur penarikan simpanan.
+14. Tidak perlu laporan simpanan terpisah.
+15. Tidak perlu laporan pinjaman terpisah.
+16. Riwayat simpanan dan riwayat pinjaman cukup ditampilkan di menu Simpan Pinjam.
+17. Laporan barang tidak dibuat terpisah, karena digabung ke Laporan Stok.
+
+
+=====================================================================
+5. SCOPE PROJECT
+=====================================================================
+
+5.1 Master Data
+
+Sistem memiliki master data berikut:
+1. Data User.
+2. Data Barang.
+3. Data Anggota.
+4. Data Supplier.
+
+5.2 Transaksi Barang
+
+Sistem mendukung transaksi:
+1. Penjualan barang.
+2. Pembelian barang.
+3. Update stok otomatis saat penjualan.
+4. Update stok otomatis saat pembelian.
+
+5.3 Simpan Pinjam
+
+Sistem mendukung fitur:
+1. Anggota mengajukan simpanan sukarela.
+2. Nominal simpanan ditentukan sendiri oleh anggota.
+3. Admin menyetujui atau menolak simpanan.
+4. Anggota mengajukan pinjaman.
+5. Nominal pinjaman ditentukan sendiri oleh anggota.
+6. Admin menyetujui atau menolak pinjaman.
+7. Admin dapat menandai pinjaman sebagai lunas.
+8. Anggota dapat melihat status simpanan dan pinjaman.
+
+5.4 Laporan
+
+Sistem menyediakan laporan:
+1. Laporan Penjualan.
+2. Laporan Pembelian.
+3. Laporan Anggota.
+4. Laporan Supplier.
+5. Laporan Stok.
+
+Catatan:
+Tidak ada Laporan Barang terpisah.
+Data barang ditampilkan di dalam Laporan Stok.
+
+
+=====================================================================
+6. JENIS PENGGUNA / USER ROLES
+=====================================================================
+
+Sistem memiliki 4 role utama:
+
+1. Admin
+   Admin adalah pengelola utama sistem.
+   Admin memiliki akses paling lengkap untuk mengelola data, transaksi, approval, dan laporan.
+
+2. Kasir
+   Kasir bertugas melayani transaksi penjualan dan menambahkan anggota baru jika diperlukan.
+
+3. Anggota
+   Anggota adalah pengguna koperasi.
+   Anggota dapat login untuk membeli barang, mengajukan simpanan, mengajukan pinjaman, dan melihat status pengajuan.
+
+4. Supplier
+   Supplier adalah pihak pemasok barang.
+   Supplier dapat login untuk menginput pembelian barang ke koperasi dan melihat riwayat pembelian.
+
+
+=====================================================================
+7. HAK AKSES PENGGUNA
+=====================================================================
+
+7.1 Admin
+
+Hak akses Admin:
+1. Login.
+2. Mengakses dashboard admin.
+3. Mengelola data user.
+4. Mengelola data barang.
+5. Mengelola data anggota.
+6. Mengelola data supplier.
+7. Melakukan transaksi penjualan.
+8. Melakukan transaksi pembelian.
+9. Melihat stok barang.
+10. Menyetujui simpanan anggota.
+11. Menolak simpanan anggota.
+12. Menyetujui pinjaman anggota.
+13. Menolak pinjaman anggota.
+14. Menandai pinjaman sebagai lunas.
+15. Melihat riwayat simpanan.
+16. Melihat riwayat pinjaman.
+17. Melihat laporan penjualan.
+18. Melihat laporan pembelian.
+19. Melihat laporan anggota.
+20. Melihat laporan supplier.
+21. Melihat laporan stok.
+
+Admin dapat melakukan:
+1. Tambah data.
+2. Edit data.
+3. Nonaktifkan data.
+4. Cari data.
+5. Approval data.
+6. Cetak laporan jika fitur cetak dibuat.
+
+Catatan:
+Untuk menjaga riwayat transaksi, data yang sudah pernah digunakan tidak dihapus permanen.
+Data cukup dinonaktifkan.
+
+
+7.2 Kasir
+
+Hak akses Kasir:
+1. Login.
+2. Mengakses dashboard kasir.
+3. Menambahkan anggota baru.
+4. Melakukan transaksi penjualan.
+5. Melihat data barang saat transaksi.
+6. Melihat stok barang saat transaksi.
+
+Kasir tidak dapat:
+1. Mengelola data user.
+2. Menghapus atau menonaktifkan data barang.
+3. Mengelola data supplier.
+4. Melakukan transaksi pembelian.
+5. Melakukan approval simpanan.
+6. Melakukan approval pinjaman.
+7. Mengakses laporan admin.
+
+
+7.3 Anggota
+
+Hak akses Anggota:
+1. Login.
+2. Mengakses dashboard anggota.
+3. Melakukan pembelian barang.
+4. Mengajukan simpanan sukarela.
+5. Mengajukan pinjaman.
+6. Melihat saldo simpanan sendiri.
+7. Melihat status pengajuan simpanan sendiri.
+8. Melihat status pengajuan pinjaman sendiri.
+9. Melihat riwayat simpanan sendiri.
+10. Melihat riwayat pinjaman sendiri.
+
+Anggota tidak dapat:
+1. Mengakses master data.
+2. Mengelola data barang.
+3. Mengelola data supplier.
+4. Mengelola data user.
+5. Melakukan transaksi pembelian dari supplier.
+6. Melakukan approval simpanan.
+7. Melakukan approval pinjaman.
+8. Mengakses laporan admin.
+
+
+7.4 Supplier
+
+Hak akses Supplier:
+1. Login.
+2. Mengakses dashboard supplier.
+3. Menginput pembelian barang ke koperasi.
+4. Memilih barang yang sudah terdaftar.
+5. Melihat riwayat pembelian yang berkaitan dengan supplier tersebut.
+
+Supplier tidak dapat:
+1. Menambahkan barang baru.
+2. Mengedit data barang.
+3. Menghapus atau menonaktifkan barang.
+4. Melakukan transaksi penjualan.
+5. Mengelola data anggota.
+6. Mengelola data user.
+7. Mengakses fitur simpan pinjam.
+8. Melakukan approval simpanan.
+9. Melakukan approval pinjaman.
+10. Mengakses laporan admin.
+
+
+=====================================================================
+8. FUNCTIONAL REQUIREMENTS
+=====================================================================
+
+8.1 Login System
+
+Deskripsi:
+Sistem menyediakan fitur login untuk semua role: Admin, Kasir, Anggota, dan Supplier.
+
+Input:
+1. Username.
+2. Password.
+3. Role.
+
+Output:
+1. Jika login berhasil, user masuk ke dashboard sesuai role.
+2. Jika login gagal, sistem menampilkan pesan error.
+
+Validasi:
+1. Username wajib diisi.
+2. Password wajib diisi.
+3. Role wajib dipilih.
+4. Username harus terdaftar.
+5. Password harus sesuai.
+6. Role harus sesuai dengan data user.
+7. User dengan status nonaktif tidak dapat login.
+
+Acceptance Criteria:
+1. Admin dapat login.
+2. Kasir dapat login.
+3. Anggota dapat login.
+4. Supplier dapat login.
+5. User tidak bisa login dengan password salah.
+6. User tidak bisa login jika memilih role yang tidak sesuai.
+7. Menu yang tampil sesuai dengan role user.
+
+
+8.2 Kelola User
+
+Deskripsi:
+Admin dapat mengelola akun user untuk semua role.
+
+Fitur:
+1. Tambah user.
+2. Edit user.
+3. Nonaktifkan user.
+4. Cari user.
+5. Reset password user.
+
+Data user:
+1. id_user.
+2. username.
+3. password.
+4. role.
+5. status.
+
+Aturan:
+1. Akun Admin, Kasir, Anggota, dan Supplier dibuat oleh Admin.
+2. User tidak dapat daftar sendiri.
+3. User tidak dapat mengubah password sendiri.
+4. Reset password dilakukan oleh Admin.
+5. Password disimpan di database.
+6. Password disarankan menggunakan hash.
+7. Untuk proyek kuliah, jika hash belum diterapkan, password tetap tidak boleh ditampilkan di form.
+
+Validasi:
+1. Username wajib diisi.
+2. Password wajib diisi.
+3. Role wajib dipilih.
+4. Username tidak boleh duplikat.
+5. Status user berisi Aktif atau Nonaktif.
+
+
+8.3 Kelola Barang
+
+Deskripsi:
+Admin dapat mengelola data barang koperasi.
+
+Fitur:
+1. Tambah barang.
+2. Edit barang.
+3. Nonaktifkan barang.
+4. Cari barang.
+5. Lihat stok barang.
+
+Data barang:
+1. id_barang.
+2. kode_barang.
+3. nama_barang.
+4. harga_beli.
+5. harga_jual.
+6. stok.
+7. stok_minimum.
+8. satuan.
+9. status_barang.
+10. created_at.
+11. updated_at.
+
+Keterangan field:
+1. id_barang adalah primary key.
+2. kode_barang adalah kode unik barang.
+3. nama_barang adalah nama barang.
+4. harga_beli adalah harga beli terakhir.
+5. harga_jual adalah harga jual aktif.
+6. stok adalah jumlah stok barang saat ini.
+7. stok_minimum digunakan untuk menentukan status stok menipis.
+8. satuan adalah satuan barang, contoh pcs, pack, botol.
+9. status_barang berisi Aktif atau Nonaktif.
+
+Aturan:
+1. Barang yang sudah pernah masuk transaksi tidak boleh dihapus permanen.
+2. Barang hanya boleh dinonaktifkan.
+3. Barang nonaktif tidak muncul sebagai pilihan transaksi baru.
+4. Harga jual boleh berubah.
+5. Transaksi lama tetap menyimpan harga saat transaksi.
+6. Harga beli barang dapat diperbarui berdasarkan pembelian terakhir.
+7. Kategori barang tidak diperlukan.
+
+Validasi:
+1. Kode barang wajib diisi.
+2. Nama barang wajib diisi.
+3. Harga beli tidak boleh minus.
+4. Harga jual tidak boleh minus.
+5. Stok tidak boleh minus.
+6. Stok minimum tidak boleh minus.
+7. Satuan wajib diisi.
+8. Kode barang tidak boleh duplikat.
+
+
+8.4 Kelola Anggota
+
+Deskripsi:
+Admin dapat mengelola data anggota.
+Kasir dapat menambahkan anggota baru.
+
+Fitur untuk Admin:
+1. Tambah anggota.
+2. Edit anggota.
+3. Nonaktifkan anggota.
+4. Cari anggota.
+5. Lihat detail anggota.
+6. Lihat saldo simpanan anggota.
+7. Lihat status pinjaman anggota.
+
+Fitur untuk Kasir:
+1. Tambah anggota.
+2. Cari anggota.
+
+Data anggota:
+1. id_anggota.
+2. nis_nisn.
+3. nama_anggota.
+4. kelas.
+5. no_hp.
+6. alamat.
+7. saldo_simpanan.
+8. id_user.
+9. status_anggota.
+
+Keterangan:
+1. id_anggota adalah primary key.
+2. nis_nisn adalah nomor identitas siswa.
+3. nama_anggota adalah nama lengkap anggota.
+4. kelas adalah kelas anggota.
+5. saldo_simpanan adalah total simpanan yang sudah disetujui admin.
+6. id_user menghubungkan anggota dengan akun login.
+7. status_anggota berisi Aktif atau Nonaktif.
+
+Validasi:
+1. Nama anggota wajib diisi.
+2. NIS/NISN wajib diisi.
+3. Kelas wajib diisi.
+4. Username anggota wajib dibuat.
+5. NIS/NISN tidak boleh duplikat.
+6. Saldo simpanan awal default 0.
+
+
+8.5 Kelola Supplier
+
+Deskripsi:
+Admin dapat mengelola data supplier.
+Supplier memiliki akun login sendiri.
+
+Fitur:
+1. Tambah supplier.
+2. Edit supplier.
+3. Nonaktifkan supplier.
+4. Cari supplier.
+5. Buat akun login supplier.
+
+Data supplier:
+1. id_supplier.
+2. nama_supplier.
+3. no_hp.
+4. alamat.
+5. id_user.
+6. status_supplier.
+
+Keterangan:
+1. id_supplier adalah primary key.
+2. nama_supplier adalah nama supplier.
+3. id_user menghubungkan supplier dengan akun login.
+4. status_supplier berisi Aktif atau Nonaktif.
+
+Validasi:
+1. Nama supplier wajib diisi.
+2. Username supplier wajib dibuat.
+3. Supplier nonaktif tidak dapat login.
+4. Supplier nonaktif tidak muncul sebagai pilihan transaksi pembelian baru.
+
+
+8.6 Transaksi Penjualan
+
+Deskripsi:
+Transaksi penjualan digunakan saat koperasi menjual barang kepada anggota atau pembeli umum.
+
+Dilakukan oleh:
+1. Admin.
+2. Kasir.
+3. Anggota.
+
+Alur Admin/Kasir:
+1. Admin atau kasir login.
+2. Masuk ke menu Penjualan.
+3. Pilih anggota atau pembeli umum.
+4. Pilih barang.
+5. Input qty.
+6. Sistem menampilkan harga jual.
+7. Sistem menghitung subtotal.
+8. Sistem menghitung total transaksi.
+9. Simpan transaksi.
+10. Sistem mengurangi stok otomatis.
+
+Alur Anggota:
+1. Anggota login.
+2. Masuk ke menu Pembelian Barang.
+3. Pilih barang.
+4. Input qty.
+5. Sistem menghitung subtotal dan total.
+6. Simpan transaksi.
+7. Sistem mengurangi stok otomatis.
+
+Aturan:
+1. Penjualan boleh atas nama anggota.
+2. Penjualan juga boleh untuk pembeli umum.
+3. Metode pembayaran tidak perlu dibuat.
+4. Semua transaksi dianggap tunai.
+5. Cetak struk tidak perlu.
+6. Transaksi penjualan tidak perlu fitur batal.
+7. Stok langsung berkurang saat penjualan berhasil disimpan.
+8. Jika stok tidak cukup, transaksi ditolak.
+9. Harga barang pada transaksi harus menyimpan harga saat transaksi.
+10. Jika harga jual barang berubah di kemudian hari, transaksi lama tidak berubah.
+
+Output database:
+1. penjualan.
+2. detail_penjualan.
+
+Rumus:
+subtotal = harga_jual * qty
+total = jumlah seluruh subtotal
+stok_baru = stok_lama - qty
+
+Validasi:
+1. Barang wajib dipilih.
+2. Qty wajib diisi.
+3. Qty harus lebih dari 0.
+4. Qty tidak boleh melebihi stok.
+5. Barang harus berstatus aktif.
+6. Transaksi tidak bisa disimpan jika stok tidak cukup.
+
+Acceptance Criteria:
+1. Admin dapat menyimpan penjualan.
+2. Kasir dapat menyimpan penjualan.
+3. Anggota dapat melakukan pembelian barang.
+4. Stok otomatis berkurang setelah transaksi berhasil.
+5. Transaksi ditolak jika stok kurang.
+6. Data masuk ke tabel penjualan dan detail_penjualan.
+
+
+8.7 Transaksi Pembelian dari Supplier
+
+Deskripsi:
+Transaksi pembelian digunakan saat koperasi membeli barang dari supplier.
+Transaksi ini menambah stok barang.
+
+Dilakukan oleh:
+1. Admin.
+2. Supplier.
+
+Alur Admin:
+1. Admin login.
+2. Masuk ke menu Pembelian.
+3. Pilih supplier.
+4. Pilih barang.
+5. Input qty.
+6. Input harga beli.
+7. Sistem menghitung subtotal.
+8. Sistem menghitung total.
+9. Simpan transaksi.
+10. Sistem menambah stok otomatis.
+
+Alur Supplier:
+1. Supplier login.
+2. Masuk ke menu Input Pembelian Barang.
+3. Pilih barang yang sudah terdaftar.
+4. Input qty.
+5. Input harga beli.
+6. Sistem menghitung subtotal.
+7. Simpan transaksi.
+8. Sistem menambah stok otomatis.
+
+Aturan:
+1. Supplier boleh input transaksi pembelian.
+2. Supplier hanya boleh memilih barang yang sudah ada.
+3. Supplier tidak boleh menambahkan barang baru.
+4. Transaksi pembelian dari supplier tidak perlu approval admin.
+5. Stok langsung bertambah saat transaksi pembelian berhasil disimpan.
+6. Pembelian tidak perlu fitur batal.
+7. Harga beli di data barang diperbarui berdasarkan harga beli terakhir.
+8. Riwayat pembelian tetap menyimpan harga beli saat transaksi.
+
+Output database:
+1. pembelian.
+2. detail_pembelian.
+
+Rumus:
+subtotal = harga_beli * qty
+total = jumlah seluruh subtotal
+stok_baru = stok_lama + qty
+
+Validasi:
+1. Supplier wajib dipilih.
+2. Barang wajib dipilih.
+3. Qty wajib lebih dari 0.
+4. Harga beli tidak boleh minus.
+5. Barang harus berstatus aktif.
+
+Acceptance Criteria:
+1. Admin dapat menyimpan pembelian.
+2. Supplier dapat menyimpan pembelian.
+3. Stok otomatis bertambah setelah pembelian berhasil.
+4. Harga beli barang dapat diperbarui dari pembelian terakhir.
+5. Data masuk ke tabel pembelian dan detail_pembelian.
+
+
+8.8 Update Stok Otomatis
+
+Deskripsi:
+Stok barang berubah otomatis berdasarkan transaksi penjualan dan pembelian.
+
+Aturan Penjualan:
+1. Penjualan mengurangi stok.
+2. Rumus: stok = stok - qty.
+3. Penjualan ditolak jika stok kurang.
+
+Aturan Pembelian:
+1. Pembelian menambah stok.
+2. Rumus: stok = stok + qty.
+
+Aturan Umum:
+1. Update stok hanya terjadi jika transaksi berhasil disimpan.
+2. Jika transaksi gagal, stok tidak berubah.
+3. Perubahan stok harus tersimpan di database.
+4. Stok tidak boleh menjadi minus.
+
+
+=====================================================================
+9. MODUL SIMPAN PINJAM
+=====================================================================
+
+9.1 Simpanan Sukarela
+
+Deskripsi:
+Simpanan yang digunakan dalam sistem adalah simpanan sukarela.
+Anggota dapat mengajukan simpanan dengan nominal bebas.
+Nominal ditentukan sendiri oleh anggota.
+
+Jenis simpanan:
+1. Simpanan sukarela saja.
+
+Jenis simpanan yang tidak dibuat:
+1. Simpanan pokok.
+2. Simpanan wajib.
+
+Dilakukan oleh:
+1. Anggota.
+2. Admin, jika admin membantu input pengajuan simpanan anggota.
+
+Alur Anggota:
+1. Anggota login.
+2. Masuk ke menu Ajukan Simpanan.
+3. Input nominal simpanan.
+4. Input keterangan jika diperlukan.
+5. Klik tombol Ajukan.
+6. Sistem menyimpan pengajuan dengan status Pending.
+7. Admin melakukan approval.
+8. Jika disetujui, saldo simpanan anggota bertambah.
+9. Jika ditolak, saldo simpanan tidak berubah.
+
+Alur Admin:
+1. Admin login.
+2. Masuk ke menu Approval Simpanan.
+3. Sistem menampilkan daftar simpanan dengan status Pending.
+4. Admin memilih pengajuan simpanan.
+5. Admin memilih Setujui atau Tolak.
+6. Sistem memperbarui status simpanan.
+7. Jika disetujui, sistem menambah saldo simpanan anggota.
+
+Status simpanan:
+1. Pending.
+2. Disetujui.
+3. Ditolak.
+
+Aturan:
+1. Simpanan wajib di-approval oleh Admin.
+2. Kasir tidak dapat approval simpanan.
+3. Simpanan tidak langsung menambah saldo sebelum disetujui.
+4. Jika simpanan disetujui, saldo simpanan bertambah.
+5. Jika simpanan ditolak, saldo simpanan tidak berubah.
+6. Data yang sudah disetujui tidak boleh diedit.
+7. Data yang sudah ditolak tidak boleh diedit.
+8. Alasan penolakan tidak wajib.
+9. Fitur penarikan simpanan tidak dibuat.
+10. Anggota dapat melihat saldo simpanan sendiri.
+11. Anggota dapat melihat riwayat simpanan sendiri.
+
+Input:
+1. id_anggota.
+2. tanggal_pengajuan.
+3. nominal.
+4. keterangan.
+
+Rumus setelah disetujui:
+saldo_simpanan = saldo_simpanan + nominal_simpanan
+
+Validasi:
+1. Anggota wajib login.
+2. Nominal wajib diisi.
+3. Nominal harus lebih dari 0.
+4. Anggota harus berstatus aktif.
+
+Acceptance Criteria:
+1. Anggota dapat mengajukan simpanan.
+2. Status awal simpanan adalah Pending.
+3. Admin dapat menyetujui simpanan.
+4. Admin dapat menolak simpanan.
+5. Saldo bertambah jika disetujui.
+6. Saldo tidak berubah jika ditolak.
+7. Anggota dapat melihat status simpanan.
+
+
+9.2 Pinjaman Anggota
+
+Deskripsi:
+Anggota dapat mengajukan pinjaman dengan nominal bebas.
+Nominal pinjaman ditentukan sendiri oleh anggota.
+Pinjaman harus disetujui oleh Admin sebelum aktif.
+
+Fitur pinjaman dibuat sederhana karena aplikasi hanya untuk proyek kuliah.
+
+Fitur yang dibuat:
+1. Pengajuan pinjaman.
+2. Approval pinjaman oleh Admin.
+3. Penolakan pinjaman oleh Admin.
+4. Status pinjaman.
+5. Tandai pinjaman sebagai lunas oleh Admin.
+6. Riwayat pinjaman.
+
+Fitur yang tidak dibuat:
+1. Tenor pinjaman.
+2. Bunga pinjaman.
+3. Cicilan pinjaman.
+4. Perhitungan sisa cicilan.
+5. Jadwal pembayaran.
+6. Denda keterlambatan.
+
+Dilakukan oleh:
+1. Anggota.
+2. Admin, jika admin membantu input pengajuan pinjaman anggota.
+
+Alur Anggota:
+1. Anggota login.
+2. Masuk ke menu Ajukan Pinjaman.
+3. Input nominal pinjaman.
+4. Input alasan atau keterangan.
+5. Klik tombol Ajukan.
+6. Sistem menyimpan pengajuan dengan status Pending.
+7. Admin melakukan approval.
+8. Jika disetujui, status menjadi Disetujui.
+9. Jika ditolak, status menjadi Ditolak.
+10. Anggota dapat melihat status pinjaman.
+
+Alur Admin:
+1. Admin login.
+2. Masuk ke menu Approval Pinjaman.
+3. Sistem menampilkan daftar pinjaman status Pending.
+4. Admin memilih pengajuan pinjaman.
+5. Admin memilih Setujui atau Tolak.
+6. Jika disetujui, status pinjaman menjadi Disetujui.
+7. Jika ditolak, status pinjaman menjadi Ditolak.
+8. Jika pinjaman sudah selesai, admin dapat mengubah status menjadi Lunas.
+
+Status pinjaman:
+1. Pending.
+2. Disetujui.
+3. Ditolak.
+4. Lunas.
+
+Aturan:
+1. Pinjaman wajib di-approval oleh Admin.
+2. Kasir tidak dapat approval pinjaman.
+3. Nominal pinjaman bebas diinput oleh anggota.
+4. Tidak ada batas maksimal otomatis dari sistem.
+5. Admin menentukan kelayakan pinjaman secara manual saat approval.
+6. Pinjaman tidak menggunakan bunga.
+7. Pinjaman tidak menggunakan tenor.
+8. Pinjaman tidak menggunakan cicilan.
+9. Pembayaran pinjaman cukup ditandai oleh Admin menjadi Lunas.
+10. Data yang sudah disetujui tidak boleh diedit.
+11. Data yang sudah ditolak tidak boleh diedit.
+12. Alasan penolakan tidak wajib.
+13. Anggota dapat melihat status pinjaman sendiri.
+
+Input:
+1. id_anggota.
+2. tanggal_pengajuan.
+3. nominal.
+4. keterangan.
+5. status.
+
+Validasi:
+1. Anggota wajib login.
+2. Nominal wajib diisi.
+3. Nominal harus lebih dari 0.
+4. Anggota harus berstatus aktif.
+5. Admin wajib memilih Setujui atau Tolak saat approval.
+
+Acceptance Criteria:
+1. Anggota dapat mengajukan pinjaman.
+2. Status awal pinjaman adalah Pending.
+3. Admin dapat menyetujui pinjaman.
+4. Admin dapat menolak pinjaman.
+5. Admin dapat menandai pinjaman sebagai Lunas.
+6. Anggota dapat melihat status pinjaman.
+
+
+=====================================================================
+10. LAPORAN
+=====================================================================
+
+10.1 Daftar Laporan
+
+Sistem menyediakan laporan berikut:
+1. Laporan Penjualan.
+2. Laporan Pembelian.
+3. Laporan Anggota.
+4. Laporan Supplier.
+5. Laporan Stok.
+
+Tidak dibuat:
+1. Laporan Barang terpisah.
+2. Laporan Simpanan terpisah.
+3. Laporan Pinjaman terpisah.
+
+Catatan:
+1. Laporan Barang digabung ke Laporan Stok.
+2. Simpanan cukup ditampilkan sebagai Riwayat Simpanan di menu Simpan Pinjam.
+3. Pinjaman cukup ditampilkan sebagai Riwayat Pinjaman di menu Simpan Pinjam.
+
+
+10.2 Laporan Penjualan
+
+Deskripsi:
+Laporan Penjualan digunakan untuk melihat transaksi penjualan barang.
+
+Isi laporan:
+1. Nomor transaksi.
+2. Tanggal transaksi.
+3. Nama anggota atau pembeli umum.
+4. Nama kasir/admin/anggota yang melakukan transaksi.
+5. Total transaksi.
+6. Detail barang yang dijual.
+7. Qty barang.
+8. Harga jual saat transaksi.
+9. Subtotal.
+
+Fitur:
+1. Tampilkan data penjualan.
+2. Cari transaksi penjualan.
+3. Filter berdasarkan tanggal.
+4. Cetak laporan jika fitur cetak dibuat.
+
+Aturan:
+1. Laporan penjualan mengambil data dari tabel penjualan dan detail_penjualan.
+2. Harga jual pada laporan menggunakan harga saat transaksi, bukan harga terbaru dari master barang.
+
+
+10.3 Laporan Pembelian
+
+Deskripsi:
+Laporan Pembelian digunakan untuk melihat transaksi pembelian barang dari supplier.
+
+Isi laporan:
+1. Nomor transaksi.
+2. Tanggal transaksi.
+3. Nama supplier.
+4. Nama admin atau supplier yang menginput transaksi.
+5. Total transaksi.
+6. Detail barang yang dibeli.
+7. Qty barang.
+8. Harga beli saat transaksi.
+9. Subtotal.
+
+Fitur:
+1. Tampilkan data pembelian.
+2. Cari transaksi pembelian.
+3. Filter berdasarkan tanggal.
+4. Cetak laporan jika fitur cetak dibuat.
+
+Aturan:
+1. Laporan pembelian mengambil data dari tabel pembelian dan detail_pembelian.
+2. Harga beli pada laporan menggunakan harga beli saat transaksi.
+
+
+10.4 Laporan Anggota
+
+Deskripsi:
+Laporan Anggota digunakan untuk melihat daftar anggota koperasi.
+
+Isi laporan:
+1. NIS/NISN.
+2. Nama anggota.
+3. Kelas.
+4. Nomor HP.
+5. Alamat.
+6. Saldo simpanan.
+7. Status anggota.
+
+Fitur:
+1. Tampilkan data anggota.
+2. Cari anggota.
+3. Filter berdasarkan status aktif/nonaktif.
+4. Cetak laporan jika fitur cetak dibuat.
+
+
+10.5 Laporan Supplier
+
+Deskripsi:
+Laporan Supplier digunakan untuk melihat daftar supplier koperasi.
+
+Isi laporan:
+1. Nama supplier.
+2. Nomor HP.
+3. Alamat.
+4. Status supplier.
+
+Fitur:
+1. Tampilkan data supplier.
+2. Cari supplier.
+3. Filter berdasarkan status aktif/nonaktif.
+4. Cetak laporan jika fitur cetak dibuat.
+
+
+10.6 Laporan Stok
+
+Deskripsi:
+Laporan Stok digunakan untuk melihat data barang sekaligus jumlah stok barang.
+Laporan ini menggantikan Laporan Barang.
+
+Isi laporan:
+1. Kode barang.
+2. Nama barang.
+3. Harga beli.
+4. Harga jual.
+5. Stok.
+6. Stok minimum.
+7. Satuan.
+8. Status stok.
+9. Status barang.
+
+Status stok:
+1. Aman, jika stok lebih besar dari stok minimum.
+2. Menipis, jika stok kurang dari atau sama dengan stok minimum.
+3. Habis, jika stok sama dengan 0.
+
+Fitur:
+1. Tampilkan semua barang dan stok.
+2. Cari berdasarkan kode barang.
+3. Cari berdasarkan nama barang.
+4. Filter stok menipis.
+5. Filter stok habis.
+6. Cetak laporan jika fitur cetak dibuat.
+
+Aturan:
+1. Tidak ada menu Laporan Barang.
+2. Informasi barang ditampilkan melalui Laporan Stok.
+3. Laporan Stok harus cukup untuk melihat data barang dan jumlah stok.
+4. Data stok harus sesuai dengan transaksi penjualan dan pembelian.
+
+
+10.7 Fitur Cetak Laporan
+
+Untuk proyek kuliah, fitur laporan cukup:
+1. Tampilkan data di tabel.
+2. Cetak laporan jika memungkinkan.
+
+Tidak perlu:
+1. Export PDF.
+2. Export Excel.
+
+
+=====================================================================
+11. STRUKTUR MENU APLIKASI
+=====================================================================
+
+11.1 Menu Admin
+
+Dashboard Admin
+├── Master Data
+│   ├── Data Barang
+│   ├── Data Anggota
+│   ├── Data Supplier
+│   └── Data User
+├── Transaksi
+│   ├── Penjualan
+│   └── Pembelian
+├── Simpan Pinjam
+│   ├── Approval Simpanan
+│   ├── Approval Pinjaman
+│   ├── Riwayat Simpanan
+│   └── Riwayat Pinjaman
+└── Laporan
+    ├── Laporan Penjualan
+    ├── Laporan Pembelian
+    ├── Laporan Anggota
+    ├── Laporan Supplier
+    └── Laporan Stok
+
+Catatan:
+Tidak ada menu Laporan Barang.
+Data barang masuk ke Laporan Stok.
+
+
+11.2 Menu Kasir
+
+Dashboard Kasir
+├── Tambah Anggota
+└── Penjualan
+
+
+11.3 Menu Anggota
+
+Dashboard Anggota
+├── Pembelian Barang
+├── Ajukan Simpanan
+├── Ajukan Pinjaman
+├── Status Simpanan
+└── Status Pinjaman
+
+
+11.4 Menu Supplier
+
+Dashboard Supplier
+├── Input Pembelian Barang
+└── Riwayat Pembelian
+
+
+=====================================================================
+12. STRUKTUR DATABASE
+=====================================================================
+
+12.1 Daftar Tabel
+
+Tabel utama:
+1. users.
+2. barang.
+3. anggota.
+4. supplier.
+5. penjualan.
+6. detail_penjualan.
+7. pembelian.
+8. detail_pembelian.
+9. simpanan.
+10. pinjaman.
+
+
+12.2 Tabel users
+
+Fungsi:
+Menyimpan data akun login pengguna.
+
+Field:
+1. id_user          INT PRIMARY KEY AUTO_INCREMENT
+2. username         VARCHAR(50)
+3. password         VARCHAR(255)
+4. role             VARCHAR(20)
+5. status_user      VARCHAR(20)
+
+Keterangan:
+1. role berisi Admin, Kasir, Anggota, atau Supplier.
+2. status_user berisi Aktif atau Nonaktif.
+
+
+12.3 Tabel barang
+
+Fungsi:
+Menyimpan data barang koperasi.
+
+Field:
+1. id_barang        INT PRIMARY KEY AUTO_INCREMENT
+2. kode_barang      VARCHAR(30)
+3. nama_barang      VARCHAR(100)
+4. harga_beli       DOUBLE
+5. harga_jual       DOUBLE
+6. stok             INT
+7. stok_minimum     INT
+8. satuan           VARCHAR(30)
+9. status_barang    VARCHAR(20)
+10. created_at      DATETIME
+11. updated_at      DATETIME
+
+Keterangan:
+1. kode_barang harus unik.
+2. status_barang berisi Aktif atau Nonaktif.
+
+
+12.4 Tabel anggota
+
+Fungsi:
+Menyimpan data anggota koperasi.
+
+Field:
+1. id_anggota       INT PRIMARY KEY AUTO_INCREMENT
+2. id_user          INT
+3. nis_nisn         VARCHAR(30)
+4. nama_anggota     VARCHAR(100)
+5. kelas            VARCHAR(30)
+6. no_hp            VARCHAR(30)
+7. alamat           TEXT
+8. saldo_simpanan   DOUBLE
+9. status_anggota   VARCHAR(20)
+
+Keterangan:
+1. id_user menghubungkan anggota ke akun login.
+2. saldo_simpanan default 0.
+3. status_anggota berisi Aktif atau Nonaktif.
+
+
+12.5 Tabel supplier
+
+Fungsi:
+Menyimpan data supplier.
+
+Field:
+1. id_supplier      INT PRIMARY KEY AUTO_INCREMENT
+2. id_user          INT
+3. nama_supplier    VARCHAR(100)
+4. no_hp            VARCHAR(30)
+5. alamat           TEXT
+6. status_supplier  VARCHAR(20)
+
+Keterangan:
+1. id_user menghubungkan supplier ke akun login.
+2. status_supplier berisi Aktif atau Nonaktif.
+
+
+12.6 Tabel penjualan
+
+Fungsi:
+Menyimpan header transaksi penjualan.
+
+Field:
+1. id_penjualan     INT PRIMARY KEY AUTO_INCREMENT
+2. tanggal          DATETIME
+3. id_user          INT
+4. id_anggota       INT NULL
+5. nama_pembeli     VARCHAR(100)
+6. total            DOUBLE
+
+Keterangan:
+1. id_user adalah user yang melakukan transaksi.
+2. id_anggota boleh NULL jika pembeli umum.
+3. nama_pembeli bisa diisi nama anggota atau pembeli umum.
+4. total adalah total seluruh detail penjualan.
+
+
+12.7 Tabel detail_penjualan
+
+Fungsi:
+Menyimpan detail barang yang dijual.
+
+Field:
+1. id_detail_penjualan  INT PRIMARY KEY AUTO_INCREMENT
+2. id_penjualan         INT
+3. id_barang            INT
+4. qty                  INT
+5. harga_jual           DOUBLE
+6. subtotal             DOUBLE
+
+Keterangan:
+1. harga_jual adalah harga saat transaksi.
+2. subtotal = qty * harga_jual.
+
+
+12.8 Tabel pembelian
+
+Fungsi:
+Menyimpan header transaksi pembelian barang dari supplier.
+
+Field:
+1. id_pembelian     INT PRIMARY KEY AUTO_INCREMENT
+2. tanggal          DATETIME
+3. id_user          INT
+4. id_supplier      INT
+5. total            DOUBLE
+
+Keterangan:
+1. id_user adalah admin atau supplier yang menginput transaksi.
+2. id_supplier adalah supplier terkait.
+3. total adalah total seluruh detail pembelian.
+
+
+12.9 Tabel detail_pembelian
+
+Fungsi:
+Menyimpan detail barang yang dibeli dari supplier.
+
+Field:
+1. id_detail_pembelian  INT PRIMARY KEY AUTO_INCREMENT
+2. id_pembelian         INT
+3. id_barang            INT
+4. qty                  INT
+5. harga_beli           DOUBLE
+6. subtotal             DOUBLE
+
+Keterangan:
+1. harga_beli adalah harga saat transaksi.
+2. subtotal = qty * harga_beli.
+
+
+12.10 Tabel simpanan
+
+Fungsi:
+Menyimpan pengajuan simpanan sukarela anggota.
+
+Field:
+1. id_simpanan       INT PRIMARY KEY AUTO_INCREMENT
+2. id_anggota        INT
+3. tanggal_pengajuan DATETIME
+4. nominal           DOUBLE
+5. status            VARCHAR(20)
+6. keterangan        TEXT
+7. id_admin          INT NULL
+8. tanggal_approval  DATETIME NULL
+9. catatan_admin     TEXT
+
+Keterangan:
+1. status berisi Pending, Disetujui, atau Ditolak.
+2. id_admin diisi saat admin melakukan approval.
+3. tanggal_approval diisi saat approval dilakukan.
+
+
+12.11 Tabel pinjaman
+
+Fungsi:
+Menyimpan pengajuan pinjaman anggota.
+
+Field:
+1. id_pinjaman       INT PRIMARY KEY AUTO_INCREMENT
+2. id_anggota        INT
+3. tanggal_pengajuan DATETIME
+4. nominal           DOUBLE
+5. status            VARCHAR(20)
+6. keterangan        TEXT
+7. id_admin          INT NULL
+8. tanggal_approval  DATETIME NULL
+9. catatan_admin     TEXT
+
+Keterangan:
+1. status berisi Pending, Disetujui, Ditolak, atau Lunas.
+2. id_admin diisi saat admin melakukan approval.
+3. tanggal_approval diisi saat approval dilakukan.
+
+
+=====================================================================
+13. RELASI DATABASE
+=====================================================================
+
+Relasi utama:
+
+users
+├── anggota
+├── supplier
+├── penjualan
+├── pembelian
+├── simpanan approval
+└── pinjaman approval
+
+anggota
+├── penjualan
+├── simpanan
+└── pinjaman
+
+supplier
+└── pembelian
+
+barang
+├── detail_penjualan
+└── detail_pembelian
+
+penjualan
+└── detail_penjualan
+
+pembelian
+└── detail_pembelian
+
+
+Penjelasan relasi:
+1. Satu user dapat terhubung ke satu anggota.
+2. Satu user dapat terhubung ke satu supplier.
+3. Satu anggota dapat memiliki banyak simpanan.
+4. Satu anggota dapat memiliki banyak pinjaman.
+5. Satu supplier dapat memiliki banyak pembelian.
+6. Satu penjualan memiliki banyak detail_penjualan.
+7. Satu pembelian memiliki banyak detail_pembelian.
+8. Satu barang dapat muncul di banyak detail_penjualan.
+9. Satu barang dapat muncul di banyak detail_pembelian.
+
+
+=====================================================================
+14. FLOW SISTEM
+=====================================================================
+
+14.1 Flow Login
+
+User membuka aplikasi
+↓
+User input username, password, dan role
+↓
+Sistem validasi akun
+↓
+Sistem cek status user
+↓
+Sistem cek role
+↓
+Jika valid, user masuk dashboard sesuai role
+↓
+Jika tidak valid, sistem menampilkan pesan error
+
+
+14.2 Flow Penjualan
+
+User masuk menu Penjualan / Pembelian Barang
+↓
+Pilih barang
+↓
+Input qty
+↓
+Sistem cek stok
+↓
+Sistem hitung subtotal
+↓
+Sistem hitung total
+↓
+Simpan transaksi
+↓
+Sistem mengurangi stok barang
+↓
+Transaksi selesai
+
+
+14.3 Flow Pembelian
+
+User masuk menu Pembelian / Input Pembelian Barang
+↓
+Pilih supplier
+↓
+Pilih barang
+↓
+Input qty
+↓
+Input harga beli
+↓
+Sistem hitung subtotal
+↓
+Sistem hitung total
+↓
+Simpan transaksi
+↓
+Sistem menambah stok barang
+↓
+Sistem memperbarui harga beli barang
+↓
+Transaksi selesai
+
+
+14.4 Flow Simpanan
+
+Anggota login
+↓
+Anggota input nominal simpanan
+↓
+Sistem simpan pengajuan dengan status Pending
+↓
+Admin membuka Approval Simpanan
+↓
+Admin memilih Setujui atau Tolak
+↓
+Jika disetujui, saldo simpanan bertambah
+↓
+Jika ditolak, saldo tidak berubah
+↓
+Anggota melihat status simpanan
+
+
+14.5 Flow Pinjaman
+
+Anggota login
+↓
+Anggota input nominal pinjaman
+↓
+Sistem simpan pengajuan dengan status Pending
+↓
+Admin membuka Approval Pinjaman
+↓
+Admin memilih Setujui atau Tolak
+↓
+Jika disetujui, status menjadi Disetujui
+↓
+Jika ditolak, status menjadi Ditolak
+↓
+Jika pinjaman selesai, admin ubah status menjadi Lunas
+↓
+Anggota melihat status pinjaman
+
+
+=====================================================================
+15. NON FUNCTIONAL REQUIREMENTS
+=====================================================================
+
+15.1 Performance
+
+1. Sistem dapat berjalan pada komputer dengan RAM minimal 4GB.
+2. Proses login maksimal 3 detik.
+3. Proses simpan transaksi maksimal 3 detik.
+4. Proses pencarian data maksimal 3 detik untuk jumlah data proyek kuliah.
+5. Sistem tetap stabil untuk penggunaan lokal.
+
+15.2 Security
+
+1. Login wajib untuk semua user.
+2. Hak akses dibatasi berdasarkan role.
+3. Password tidak boleh ditampilkan di form.
+4. Password disarankan disimpan menggunakan hash.
+5. User nonaktif tidak dapat login.
+6. Menu harus disesuaikan dengan role user.
+7. Approval simpanan hanya boleh dilakukan admin.
+8. Approval pinjaman hanya boleh dilakukan admin.
+
+15.3 Usability
+
+1. GUI dibuat sederhana dan mudah dipahami.
+2. Tombol menggunakan nama yang jelas.
+3. Form input tidak terlalu kompleks.
+4. Tabel data mudah dibaca.
+5. Fitur pencarian tersedia pada data utama.
+6. Pesan error harus jelas.
+7. Setelah transaksi berhasil, sistem menampilkan pesan berhasil.
+8. Setelah transaksi gagal, sistem menampilkan alasan gagal.
+
+15.4 Reliability
+
+1. Data tersimpan permanen di database MySQL.
+2. Stok harus berubah sesuai transaksi.
+3. Stok tidak boleh minus.
+4. Simpanan hanya menambah saldo jika disetujui admin.
+5. Pinjaman hanya aktif jika disetujui admin.
+6. Data transaksi lama tidak boleh berubah ketika harga barang berubah.
+
+15.5 Compatibility
+
+Sistem berjalan pada:
+1. Windows 10.
+2. Windows 11.
+
+Aplikasi dijalankan menggunakan:
+1. Java.
+2. Java Swing.
+3. NetBeans.
+4. MySQL.
+5. XAMPP.
+
+
+=====================================================================
+16. ACCEPTANCE CRITERIA FINAL
+=====================================================================
+
+16.1 Login
+
+Sistem dianggap berhasil jika:
+1. Admin dapat login.
+2. Kasir dapat login.
+3. Anggota dapat login.
+4. Supplier dapat login.
+5. User tidak bisa login jika username/password salah.
+6. User tidak bisa login jika role salah.
+7. Dashboard yang tampil sesuai role.
+
+16.2 Master Data
+
+Sistem dianggap berhasil jika:
+1. Admin dapat mengelola data barang.
+2. Admin dapat mengelola data anggota.
+3. Admin dapat mengelola data supplier.
+4. Admin dapat mengelola data user.
+5. Kasir dapat menambahkan anggota.
+6. Data yang sudah dipakai transaksi tidak dihapus permanen, hanya dinonaktifkan.
+
+16.3 Penjualan
+
+Sistem dianggap berhasil jika:
+1. Admin dapat melakukan penjualan.
+2. Kasir dapat melakukan penjualan.
+3. Anggota dapat melakukan pembelian barang.
+4. Stok berkurang otomatis setelah penjualan.
+5. Penjualan ditolak jika stok kurang.
+6. Harga transaksi lama tidak berubah walaupun harga barang berubah.
+
+16.4 Pembelian
+
+Sistem dianggap berhasil jika:
+1. Admin dapat melakukan pembelian barang dari supplier.
+2. Supplier dapat input pembelian barang.
+3. Supplier hanya bisa memilih barang yang sudah ada.
+4. Supplier tidak bisa menambah barang baru.
+5. Stok bertambah otomatis setelah pembelian.
+6. Harga beli barang diperbarui berdasarkan pembelian terakhir.
+
+16.5 Simpanan
+
+Sistem dianggap berhasil jika:
+1. Anggota dapat mengajukan simpanan sukarela.
+2. Nominal simpanan bebas.
+3. Status awal simpanan adalah Pending.
+4. Admin dapat menyetujui simpanan.
+5. Admin dapat menolak simpanan.
+6. Jika disetujui, saldo simpanan bertambah.
+7. Jika ditolak, saldo simpanan tidak berubah.
+8. Anggota dapat melihat status simpanan.
+
+16.6 Pinjaman
+
+Sistem dianggap berhasil jika:
+1. Anggota dapat mengajukan pinjaman.
+2. Nominal pinjaman bebas.
+3. Status awal pinjaman adalah Pending.
+4. Admin dapat menyetujui pinjaman.
+5. Admin dapat menolak pinjaman.
+6. Admin dapat menandai pinjaman sebagai Lunas.
+7. Anggota dapat melihat status pinjaman.
+8. Sistem tidak perlu menghitung bunga, tenor, atau cicilan.
+
+16.7 Laporan
+
+Sistem dianggap berhasil jika:
+1. Laporan Penjualan tersedia.
+2. Laporan Pembelian tersedia.
+3. Laporan Anggota tersedia.
+4. Laporan Supplier tersedia.
+5. Laporan Stok tersedia.
+6. Tidak ada Laporan Barang terpisah.
+7. Laporan Stok menampilkan data barang dan jumlah stok.
+8. Laporan Penjualan dapat difilter berdasarkan tanggal.
+9. Laporan Pembelian dapat difilter berdasarkan tanggal.
+10. Export PDF dan Excel tidak wajib dibuat.
+
+
+=====================================================================
+17. KEPUTUSAN FINAL AGAR TIDAK AMBIGU
+=====================================================================
+
+1. Sistem dibuat untuk proyek kuliah, bukan production.
+2. Sistem berjalan lokal menggunakan XAMPP.
+3. Sistem tidak perlu mendukung banyak komputer dalam LAN.
+4. Role final adalah Admin, Kasir, Anggota, dan Supplier.
+5. Semua role memiliki login sendiri.
+6. Akun anggota dan supplier dibuat oleh Admin.
+7. User tidak dapat daftar sendiri.
+8. User tidak dapat mengubah password sendiri.
+9. Reset password dilakukan oleh Admin.
+10. Anggota dapat membeli barang sendiri dari login anggota.
+11. Penjualan oleh anggota langsung mengurangi stok.
+12. Supplier dapat input pembelian barang.
+13. Pembelian oleh supplier langsung menambah stok.
+14. Supplier tidak dapat menambah barang baru.
+15. Barang yang sudah pernah transaksi tidak dihapus permanen.
+16. Barang cukup dinonaktifkan.
+17. Harga jual boleh berubah.
+18. Transaksi lama menyimpan harga lama saat transaksi.
+19. Metode pembayaran tidak perlu dibuat.
+20. Semua transaksi dianggap tunai.
+21. Cetak struk tidak perlu.
+22. Transaksi penjualan tidak perlu fitur batal.
+23. Transaksi pembelian tidak perlu fitur batal.
+24. Simpanan yang dibuat hanya simpanan sukarela.
+25. Penarikan simpanan tidak perlu dibuat.
+26. Pinjaman tidak perlu bunga.
+27. Pinjaman tidak perlu tenor.
+28. Pinjaman tidak perlu cicilan.
+29. Admin cukup menandai pinjaman sebagai Lunas.
+30. Laporan Simpanan tidak perlu dibuat.
+31. Laporan Pinjaman tidak perlu dibuat.
+32. Riwayat Simpanan dan Riwayat Pinjaman cukup ada di menu Simpan Pinjam.
+33. Laporan Barang tidak perlu dibuat terpisah.
+34. Laporan Barang digabung ke Laporan Stok.
+35. Laporan yang dibuat adalah Laporan Penjualan, Laporan Pembelian, Laporan Anggota, Laporan Supplier, dan Laporan Stok.
+36. Export PDF tidak perlu.
+37. Export Excel tidak perlu.
+38. Backup database dari aplikasi tidak perlu.
+
+
+=====================================================================
+18. CATATAN PERUBAHAN VERSI 1.4
+=====================================================================
+
+Perubahan utama:
+1. Mengunci bahwa aplikasi adalah proyek kuliah sederhana.
+2. Mengunci bahwa sistem berjalan lokal dengan XAMPP.
+3. Mengunci bahwa anggota memiliki login sendiri.
+4. Mengunci bahwa supplier memiliki login sendiri.
+5. Menghapus semua catatan supplier opsional login.
+6. Mengunci bahwa pembelian supplier langsung menambah stok.
+7. Mengunci bahwa penjualan anggota langsung mengurangi stok.
+8. Menyederhanakan simpan pinjam.
+9. Menghapus kebutuhan bunga pinjaman.
+10. Menghapus kebutuhan tenor pinjaman.
+11. Menghapus kebutuhan cicilan pinjaman.
+12. Menghapus kebutuhan penarikan simpanan.
+13. Menghapus laporan simpanan dan laporan pinjaman.
+14. Menegaskan bahwa laporan barang digabung menjadi laporan stok.
+15. Menambahkan keputusan final agar tidak ambigu.

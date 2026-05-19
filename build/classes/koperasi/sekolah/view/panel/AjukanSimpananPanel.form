@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.8" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenersGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+  <Properties>
+    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+    </Property>
+  </Properties>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="lblTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+            <Component id="lblInfo" alignment="0" min="-2" max="-2" attributes="0"/>
+            <Group type="102" alignment="0" attributes="0">
+              <Component id="lblNominal" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="-1" attributes="0"/>
+              <Component id="txtNominal" min="-2" pref="200" max="-2" attributes="0"/>
+            </Group>
+            <Group type="102" alignment="0" attributes="0">
+              <Component id="lblKeterangan" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="-1" attributes="0"/>
+              <Component id="spKet" min="-2" pref="300" max="-2" attributes="0"/>
+            </Group>
+            <Component id="btnAjukan" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace pref="40" max="32767" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+          <Component id="lblTitle" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+          <Component id="lblInfo" min="-2" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblNominal" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="txtNominal" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="lblKeterangan" min="-2" max="-2" attributes="0"/>
+            <Component id="spKet" min="-2" pref="60" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
+          <Component id="btnAjukan" min="-2" max="-2" attributes="0"/>
+          <EmptySpace max="32767" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="lblTitle">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Tahoma" size="16" style="1"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="62" green="3c" red="29" type="rgb"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Ajukan Simpanan"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblInfo">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Tahoma" size="12" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value=" "/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblNominal">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Nominal (Rp):"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtNominal">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblKeterangan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Keterangan:"/>
+      </Properties>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="spKet">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextArea" name="txtKeterangan">
+          <Properties>
+            <Property name="columns" type="int" value="20"/>
+            <Property name="rows" type="int" value="3"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JButton" name="btnAjukan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Ajukan"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAjukanActionPerformed"/>
+      </Events>
+    </Component>
+  </SubComponents>
+</Form>

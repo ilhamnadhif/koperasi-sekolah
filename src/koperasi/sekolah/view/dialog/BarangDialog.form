@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.8" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="2"/>
+    <Property name="resizable" type="boolean" value="false"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenersGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="1" attributes="0">
+            <Component id="lblKode" alignment="1" min="-2" max="-2" attributes="0"/>
+            <Component id="lblNama" alignment="1" min="-2" max="-2" attributes="0"/>
+            <Component id="lblHargaBeli" alignment="1" min="-2" max="-2" attributes="0"/>
+            <Component id="lblHargaJual" alignment="1" min="-2" max="-2" attributes="0"/>
+            <Component id="lblStok" alignment="1" min="-2" max="-2" attributes="0"/>
+            <Component id="lblStokMin" alignment="1" min="-2" max="-2" attributes="0"/>
+            <Component id="lblSatuan" alignment="1" min="-2" max="-2" attributes="0"/>
+            <Component id="lblStatus" alignment="1" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="txtKode" alignment="0" pref="200" max="32767" attributes="0"/>
+            <Component id="txtNama" alignment="0" pref="200" max="32767" attributes="0"/>
+            <Component id="txtHargaBeli" alignment="0" pref="200" max="32767" attributes="0"/>
+            <Component id="txtHargaJual" alignment="0" pref="200" max="32767" attributes="0"/>
+            <Component id="txtStok" alignment="0" pref="200" max="32767" attributes="0"/>
+            <Component id="txtStokMin" alignment="0" pref="200" max="32767" attributes="0"/>
+            <Component id="txtSatuan" alignment="0" pref="200" max="32767" attributes="0"/>
+            <Component id="cmbStatus" alignment="0" pref="200" max="32767" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+        </Group>
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace pref="0" max="32767" attributes="0"/>
+          <Component id="btnSimpan" min="-2" pref="100" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+          <Component id="btnBatal" min="-2" pref="100" max="-2" attributes="0"/>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" alignment="0" attributes="0">
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblKode" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="txtKode" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblNama" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="txtNama" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblHargaBeli" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="txtHargaBeli" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblHargaJual" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="txtHargaJual" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblStok" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="txtStok" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblStokMin" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="txtStokMin" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblSatuan" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="txtSatuan" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="lblStatus" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="cmbStatus" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="btnSimpan" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="btnBatal" alignment="3" min="-2" max="-2" attributes="0"/>
+          </Group>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="lblKode">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Kode Barang:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtKode">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblNama">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Nama Barang:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtNama">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblHargaBeli">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Harga Beli:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtHargaBeli">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblHargaJual">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Harga Jual:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtHargaJual">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblStok">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Stok:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtStok">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblStokMin">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Stok Minimum:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtStokMin">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblSatuan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Satuan:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtSatuan">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblStatus">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Status:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbStatus">
+    </Component>
+    <Component class="javax.swing.JButton" name="btnSimpan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Simpan"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSimpanActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnBatal">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Batal"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBatalActionPerformed"/>
+      </Events>
+    </Component>
+  </SubComponents>
+</Form>
