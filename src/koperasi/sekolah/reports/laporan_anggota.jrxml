@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_anggota" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0a1b2c3d-0003-4003-8003-000000000001">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_anggota" pageWidth="595" pageHeight="842" orientation="Portrait" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0a1b2c3d-0003-4003-8003-000000000001">
 	<parameter name="KETERANGAN" class="java.lang.String"/>
 	<field name="nisNisn" class="java.lang.String"/>
 	<field name="namaAnggota" class="java.lang.String"/>
@@ -11,14 +11,14 @@
 	<title>
 		<band height="60" splitType="Stretch">
 			<staticText>
-				<reportElement x="0" y="0" width="802" height="28" uuid="0a1b2c3d-0003-4003-8003-000000000002"/>
+				<reportElement x="0" y="0" width="555" height="28" uuid="0a1b2c3d-0003-4003-8003-000000000002"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="18" isBold="true"/>
+					<font size="16" isBold="true"/>
 				</textElement>
 				<text><![CDATA[LAPORAN ANGGOTA KOPERASI SEKOLAH]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="0" y="32" width="802" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000003"/>
+				<reportElement x="0" y="32" width="555" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000003"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$P{KETERANGAN}]]></textFieldExpression>
 			</textField>
@@ -27,49 +27,49 @@
 	<columnHeader>
 		<band height="26" splitType="Stretch">
 			<staticText>
-				<reportElement x="0" y="0" width="35" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000004"/>
+				<reportElement x="0" y="0" width="25" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000004"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
 				<text><![CDATA[No]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="35" y="0" width="90" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000005"/>
+				<reportElement x="25" y="0" width="70" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000005"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
 				<text><![CDATA[NIS/NISN]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="125" y="0" width="170" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000006"/>
+				<reportElement x="95" y="0" width="120" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000006"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
 				<text><![CDATA[Nama]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="295" y="0" width="70" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000007"/>
+				<reportElement x="215" y="0" width="40" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000007"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
 				<text><![CDATA[Kelas]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="365" y="0" width="110" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000008"/>
+				<reportElement x="255" y="0" width="80" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000008"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
 				<text><![CDATA[No HP]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="475" y="0" width="180" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000009"/>
+				<reportElement x="335" y="0" width="110" height="26" uuid="0a1b2c3d-0003-4003-8003-000000000009"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
 				<text><![CDATA[Alamat]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="655" y="0" width="90" height="26" uuid="0a1b2c3d-0003-4003-8003-00000000000a"/>
+				<reportElement x="445" y="0" width="65" height="26" uuid="0a1b2c3d-0003-4003-8003-00000000000a"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
 				<text><![CDATA[Saldo]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="745" y="0" width="57" height="26" uuid="0a1b2c3d-0003-4003-8003-00000000000b"/>
+				<reportElement x="510" y="0" width="45" height="26" uuid="0a1b2c3d-0003-4003-8003-00000000000b"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
 				<text><![CDATA[Status]]></text>
@@ -79,49 +79,49 @@
 	<detail>
 		<band height="20" splitType="Stretch">
 			<textField>
-				<reportElement x="0" y="0" width="35" height="20" uuid="0a1b2c3d-0003-4003-8003-00000000000c"/>
+				<reportElement x="0" y="0" width="25" height="20" uuid="0a1b2c3d-0003-4003-8003-00000000000c"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="35" y="0" width="90" height="20" uuid="0a1b2c3d-0003-4003-8003-00000000000d"/>
+				<reportElement x="25" y="0" width="70" height="20" uuid="0a1b2c3d-0003-4003-8003-00000000000d"/>
 				<box leftPadding="5"><pen lineWidth="1.0"/></box>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{nisNisn}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="125" y="0" width="170" height="20" uuid="0a1b2c3d-0003-4003-8003-00000000000e"/>
+				<reportElement x="95" y="0" width="120" height="20" uuid="0a1b2c3d-0003-4003-8003-00000000000e"/>
 				<box leftPadding="5"><pen lineWidth="1.0"/></box>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{namaAnggota}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="295" y="0" width="70" height="20" uuid="0a1b2c3d-0003-4003-8003-00000000000f"/>
+				<reportElement x="215" y="0" width="40" height="20" uuid="0a1b2c3d-0003-4003-8003-00000000000f"/>
 				<box leftPadding="5"><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{kelas}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="365" y="0" width="110" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000010"/>
+				<reportElement x="255" y="0" width="80" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000010"/>
 				<box leftPadding="5"><pen lineWidth="1.0"/></box>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{noHp}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="475" y="0" width="180" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000011"/>
+				<reportElement x="335" y="0" width="110" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000011"/>
 				<box leftPadding="5"><pen lineWidth="1.0"/></box>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{alamat}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0">
-				<reportElement x="655" y="0" width="90" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000012"/>
+				<reportElement x="445" y="0" width="65" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000012"/>
 				<box rightPadding="5"><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{saldoSimpanan}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="745" y="0" width="57" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000013"/>
+				<reportElement x="510" y="0" width="45" height="20" uuid="0a1b2c3d-0003-4003-8003-000000000013"/>
 				<box><pen lineWidth="1.0"/></box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{statusAnggota}]]></textFieldExpression>
@@ -129,15 +129,25 @@
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="24" splitType="Stretch">
+		<band height="90" splitType="Stretch">
+			<staticText>
+				<reportElement x="315" y="0" width="240" height="18" uuid="0a1b2c3d-0003-4003-8003-000000000020"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Tanda Tangan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="315" y="44" width="240" height="18" uuid="0a1b2c3d-0003-4003-8003-000000000021"/>
+				<textElement textAlignment="Center"><font isBold="true"/></textElement>
+				<text><![CDATA[Ketua Koperasi]]></text>
+			</staticText>
 			<textField pattern="'Dicetak: 'dd/MM/yyyy HH:mm">
-				<reportElement x="0" y="4" width="400" height="16" uuid="0a1b2c3d-0003-4003-8003-000000000014"/>
+				<reportElement x="0" y="72" width="200" height="16" uuid="0a1b2c3d-0003-4003-8003-000000000014"/>
 				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="602" y="4" width="200" height="16" uuid="0a1b2c3d-0003-4003-8003-000000000015"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<reportElement x="200" y="72" width="110" height="16" uuid="0a1b2c3d-0003-4003-8003-000000000015"/>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>

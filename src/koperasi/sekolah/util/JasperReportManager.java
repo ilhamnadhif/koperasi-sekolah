@@ -74,9 +74,13 @@ public class JasperReportManager {
             // Isi laporan dengan data
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, dataSource);
 
-            // Tampilkan laporan. Argumen false = jangan tutup aplikasi saat
-            // jendela laporan ditutup.
-            JasperViewer.viewReport(jasperPrint, false);
+            // Tampilkan laporan memakai JasperViewer bawaan.
+            // Argumen false = jangan tutup aplikasi saat jendela laporan ditutup.
+            JasperViewer viewer = new JasperViewer(jasperPrint, false);
+            viewer.setVisible(true);
+            // Atur zoom default ke "Fit Page" supaya satu halaman penuh langsung
+            // terlihat utuh saat jendela laporan dibuka.
+            viewer.setFitPageZoomRatio();
 
         } catch (JRException e) {
             e.printStackTrace();
