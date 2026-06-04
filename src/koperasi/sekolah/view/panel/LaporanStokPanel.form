@@ -24,18 +24,19 @@
           <EmptySpace max="-1" attributes="0"/>
           <Group type="103" groupAlignment="0" attributes="0">
             <Component id="lblTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+            <Component id="lblInfo" alignment="0" min="-2" max="-2" attributes="0"/>
             <Group type="102" alignment="0" attributes="0">
               <Component id="lblCari" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-1" attributes="0"/>
-              <Component id="txtCari" min="-2" pref="200" max="-2" attributes="0"/>
+              <Component id="txtCari" min="-2" pref="180" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+              <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-1" attributes="0"/>
-              <Component id="btnCari" min="-2" max="-2" attributes="0"/>
+              <Component id="cmbStatus" min="-2" pref="140" max="-2" attributes="0"/>
               <EmptySpace max="-1" attributes="0"/>
-              <Component id="btnRefresh" min="-2" max="-2" attributes="0"/>
+              <Component id="btnTampilkan" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-1" attributes="0"/>
-              <Component id="btnMenipis" min="-2" max="-2" attributes="0"/>
-              <EmptySpace max="-1" attributes="0"/>
-              <Component id="btnHabis" min="-2" max="-2" attributes="0"/>
+              <Component id="btnCetak" min="-2" max="-2" attributes="0"/>
               <EmptySpace pref="0" max="32767" attributes="0"/>
             </Group>
             <Component id="spTabel" alignment="0" pref="700" max="32767" attributes="0"/>
@@ -53,13 +54,15 @@
           <Group type="103" groupAlignment="3" attributes="0">
             <Component id="lblCari" alignment="3" min="-2" max="-2" attributes="0"/>
             <Component id="txtCari" alignment="3" min="-2" max="-2" attributes="0"/>
-            <Component id="btnCari" alignment="3" min="-2" max="-2" attributes="0"/>
-            <Component id="btnRefresh" alignment="3" min="-2" max="-2" attributes="0"/>
-            <Component id="btnMenipis" alignment="3" min="-2" max="-2" attributes="0"/>
-            <Component id="btnHabis" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="lblStatus" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="cmbStatus" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="btnTampilkan" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="btnCetak" alignment="3" min="-2" max="-2" attributes="0"/>
           </Group>
           <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-          <Component id="spTabel" pref="380" max="32767" attributes="0"/>
+          <Component id="spTabel" pref="360" max="32767" attributes="0"/>
+          <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+          <Component id="lblInfo" min="-2" max="-2" attributes="0"/>
           <EmptySpace max="-1" attributes="0"/>
         </Group>
       </Group>
@@ -84,36 +87,39 @@
     </Component>
     <Component class="javax.swing.JTextField" name="txtCari">
     </Component>
-    <Component class="javax.swing.JButton" name="btnCari">
+    <Component class="javax.swing.JLabel" name="lblStatus">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Cari"/>
+        <Property name="text" type="java.lang.String" value="Status Stok:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbStatus">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="3" elementType="java.lang.String" id="cmbStatusModel">
+            <StringItem index="0" value="Semua"/>
+            <StringItem index="1" value="Stok Menipis"/>
+            <StringItem index="2" value="Stok Habis"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnTampilkan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Tampilkan"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCariActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTampilkanActionPerformed"/>
       </Events>
     </Component>
-    <Component class="javax.swing.JButton" name="btnRefresh">
+    <Component class="javax.swing.JButton" name="btnCetak">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Refresh"/>
+        <Property name="text" type="java.lang.String" value="Cetak Laporan"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRefreshActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JButton" name="btnMenipis">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Stok Menipis"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnMenipisActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JButton" name="btnHabis">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Stok Habis"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnHabisActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCetakActionPerformed"/>
       </Events>
     </Component>
     <Container class="javax.swing.JScrollPane" name="spTabel">
@@ -126,5 +132,13 @@
         </Component>
       </SubComponents>
     </Container>
+    <Component class="javax.swing.JLabel" name="lblInfo">
+      <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="66" green="66" red="66" type="rgb"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Atur filter lalu Tampilkan untuk preview. Klik Cetak Laporan untuk membuka &amp; export (PDF)."/>
+      </Properties>
+    </Component>
   </SubComponents>
 </Form>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_stok" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0a1b2c3d-0005-4005-8005-000000000001">
+	<parameter name="KETERANGAN" class="java.lang.String"/>
+	<field name="kodeBarang" class="java.lang.String"/>
+	<field name="namaBarang" class="java.lang.String"/>
+	<field name="hargaBeli" class="java.lang.Double"/>
+	<field name="hargaJual" class="java.lang.Double"/>
+	<field name="stok" class="java.lang.Integer"/>
+	<field name="stokMinimum" class="java.lang.Integer"/>
+	<field name="satuan" class="java.lang.String"/>
+	<field name="statusBarang" class="java.lang.String"/>
+	<title>
+		<band height="60" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="802" height="28" uuid="0a1b2c3d-0005-4005-8005-000000000002"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LAPORAN STOK BARANG KOPERASI SEKOLAH]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="32" width="802" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000003"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{KETERANGAN}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="26" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="30" height="26" uuid="0a1b2c3d-0005-4005-8005-000000000004"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="30" y="0" width="75" height="26" uuid="0a1b2c3d-0005-4005-8005-000000000005"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Kode]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="105" y="0" width="200" height="26" uuid="0a1b2c3d-0005-4005-8005-000000000006"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Nama Barang]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="305" y="0" width="80" height="26" uuid="0a1b2c3d-0005-4005-8005-000000000007"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Harga Beli]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="385" y="0" width="80" height="26" uuid="0a1b2c3d-0005-4005-8005-000000000008"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Harga Jual]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="465" y="0" width="45" height="26" uuid="0a1b2c3d-0005-4005-8005-000000000009"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Stok]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="510" y="0" width="40" height="26" uuid="0a1b2c3d-0005-4005-8005-00000000000a"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Min]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="550" y="0" width="62" height="26" uuid="0a1b2c3d-0005-4005-8005-00000000000b"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Satuan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="612" y="0" width="90" height="26" uuid="0a1b2c3d-0005-4005-8005-00000000000c"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Status Stok]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="702" y="0" width="100" height="26" uuid="0a1b2c3d-0005-4005-8005-00000000000d"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="30" height="20" uuid="0a1b2c3d-0005-4005-8005-00000000000e"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="30" y="0" width="75" height="20" uuid="0a1b2c3d-0005-4005-8005-00000000000f"/>
+				<box leftPadding="5"><pen lineWidth="1.0"/></box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{kodeBarang}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="105" y="0" width="200" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000010"/>
+				<box leftPadding="5"><pen lineWidth="1.0"/></box>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{namaBarang}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement x="305" y="0" width="80" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000011"/>
+				<box rightPadding="5"><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{hargaBeli}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement x="385" y="0" width="80" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000012"/>
+				<box rightPadding="5"><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{hargaJual}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="465" y="0" width="45" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000013"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{stok}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="510" y="0" width="40" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000014"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{stokMinimum}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="550" y="0" width="62" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000015"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{satuan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="612" y="0" width="90" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000016"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{stok} == 0 ? "Habis" : ($F{stok} <= $F{stokMinimum} ? "Menipis" : "Aman")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="702" y="0" width="100" height="20" uuid="0a1b2c3d-0005-4005-8005-000000000017"/>
+				<box><pen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{statusBarang}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24" splitType="Stretch">
+			<textField pattern="'Dicetak: 'dd/MM/yyyy HH:mm">
+				<reportElement x="0" y="4" width="400" height="16" uuid="0a1b2c3d-0005-4005-8005-000000000018"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="602" y="4" width="200" height="16" uuid="0a1b2c3d-0005-4005-8005-000000000019"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

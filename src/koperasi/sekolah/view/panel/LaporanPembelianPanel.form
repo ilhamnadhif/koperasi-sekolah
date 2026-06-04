@@ -24,6 +24,7 @@
           <EmptySpace max="-1" attributes="0"/>
           <Group type="103" groupAlignment="0" attributes="0">
             <Component id="lblTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+            <Component id="lblInfo" alignment="0" min="-2" max="-2" attributes="0"/>
             <Group type="102" alignment="0" attributes="0">
               <Component id="lblStart" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-1" attributes="0"/>
@@ -33,9 +34,9 @@
               <EmptySpace max="-1" attributes="0"/>
               <Component id="txtEnd" min="-2" pref="100" max="-2" attributes="0"/>
               <EmptySpace max="-1" attributes="0"/>
-              <Component id="btnFilter" min="-2" max="-2" attributes="0"/>
+              <Component id="btnTampilkan" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-1" attributes="0"/>
-              <Component id="btnRefresh" min="-2" max="-2" attributes="0"/>
+              <Component id="btnCetak" min="-2" max="-2" attributes="0"/>
               <EmptySpace pref="0" max="32767" attributes="0"/>
             </Group>
             <Component id="spTabel" alignment="0" pref="700" max="32767" attributes="0"/>
@@ -55,11 +56,13 @@
             <Component id="txtStart" alignment="3" min="-2" max="-2" attributes="0"/>
             <Component id="lblEnd" alignment="3" min="-2" max="-2" attributes="0"/>
             <Component id="txtEnd" alignment="3" min="-2" max="-2" attributes="0"/>
-            <Component id="btnFilter" alignment="3" min="-2" max="-2" attributes="0"/>
-            <Component id="btnRefresh" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="btnTampilkan" alignment="3" min="-2" max="-2" attributes="0"/>
+            <Component id="btnCetak" alignment="3" min="-2" max="-2" attributes="0"/>
           </Group>
           <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-          <Component id="spTabel" pref="380" max="32767" attributes="0"/>
+          <Component id="spTabel" pref="360" max="32767" attributes="0"/>
+          <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+          <Component id="lblInfo" min="-2" max="-2" attributes="0"/>
           <EmptySpace max="-1" attributes="0"/>
         </Group>
       </Group>
@@ -97,20 +100,20 @@
         <Property name="columns" type="int" value="10"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JButton" name="btnFilter">
+    <Component class="javax.swing.JButton" name="btnTampilkan">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Filter"/>
+        <Property name="text" type="java.lang.String" value="Tampilkan"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnFilterActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTampilkanActionPerformed"/>
       </Events>
     </Component>
-    <Component class="javax.swing.JButton" name="btnRefresh">
+    <Component class="javax.swing.JButton" name="btnCetak">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Refresh"/>
+        <Property name="text" type="java.lang.String" value="Cetak Laporan"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRefreshActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCetakActionPerformed"/>
       </Events>
     </Component>
     <Container class="javax.swing.JScrollPane" name="spTabel">
@@ -123,5 +126,13 @@
         </Component>
       </SubComponents>
     </Container>
+    <Component class="javax.swing.JLabel" name="lblInfo">
+      <Properties>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="66" green="66" red="66" type="rgb"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Kosongkan tanggal untuk semua data. Tampilkan untuk preview, Cetak Laporan untuk export (PDF)."/>
+      </Properties>
+    </Component>
   </SubComponents>
 </Form>

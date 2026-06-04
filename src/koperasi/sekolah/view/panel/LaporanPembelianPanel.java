@@ -3,9 +3,13 @@ package koperasi.sekolah.view.panel;
 import koperasi.sekolah.dao.PembelianDAO;
 import koperasi.sekolah.model.Pembelian;
 import koperasi.sekolah.util.TableUtil;
+import koperasi.sekolah.util.JasperReportManager;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import java.sql.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class LaporanPembelianPanel extends javax.swing.JPanel {
 
@@ -18,7 +22,7 @@ public class LaporanPembelianPanel extends javax.swing.JPanel {
                 "ID", "Tanggal", "Supplier", "User", "Total"
         );
         tbl.setModel(tableModel);
-        load();
+        tampilkan();
     }
 
     @SuppressWarnings("unchecked")
@@ -30,10 +34,11 @@ public class LaporanPembelianPanel extends javax.swing.JPanel {
         txtStart = new javax.swing.JTextField();
         lblEnd = new javax.swing.JLabel();
         txtEnd = new javax.swing.JTextField();
-        btnFilter = new javax.swing.JButton();
-        btnRefresh = new javax.swing.JButton();
+        btnTampilkan = new javax.swing.JButton();
+        btnCetak = new javax.swing.JButton();
         spTabel = new javax.swing.JScrollPane();
         tbl = new javax.swing.JTable();
+        lblInfo = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
@@ -49,21 +54,24 @@ public class LaporanPembelianPanel extends javax.swing.JPanel {
 
         txtEnd.setColumns(10);
 
-        btnFilter.setText("Filter");
-        btnFilter.addActionListener(new java.awt.event.ActionListener() {
+        btnTampilkan.setText("Tampilkan");
+        btnTampilkan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnFilterActionPerformed(evt);
+                btnTampilkanActionPerformed(evt);
             }
         });
 
-        btnRefresh.setText("Refresh");
-        btnRefresh.addActionListener(new java.awt.event.ActionListener() {
+        btnCetak.setText("Cetak Laporan");
+        btnCetak.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnRefreshActionPerformed(evt);
+                btnCetakActionPerformed(evt);
             }
         });
 
         spTabel.setViewportView(tbl);
+
+        lblInfo.setForeground(new java.awt.Color(102, 102, 102));
+        lblInfo.setText("Kosongkan tanggal untuk semua data. Tampilkan untuk preview, Cetak Laporan untuk export (PDF).");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -73,6 +81,7 @@ public class LaporanPembelianPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTitle)
+                    .addComponent(lblInfo)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblStart)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -82,9 +91,9 @@ public class LaporanPembelianPanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtEnd, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnFilter)
+                        .addComponent(btnTampilkan)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnRefresh)
+                        .addComponent(btnCetak)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(spTabel, javax.swing.GroupLayout.DEFAULT_SIZE, 700, Short.MAX_VALUE))
                 .addContainerGap())
@@ -100,50 +109,84 @@ public class LaporanPembelianPanel extends javax.swing.JPanel {
                     .addComponent(txtStart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblEnd)
                     .addComponent(txtEnd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnFilter)
-                    .addComponent(btnRefresh))
+                    .addComponent(btnTampilkan)
+                    .addComponent(btnCetak))
                 .addGap(10, 10, 10)
-                .addComponent(spTabel, javax.swing.GroupLayout.DEFAULT_SIZE, 380, Short.MAX_VALUE)
+                .addComponent(spTabel, javax.swing.GroupLayout.DEFAULT_SIZE, 360, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(lblInfo)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFilterActionPerformed
-        filter();
-    }//GEN-LAST:event_btnFilterActionPerformed
+    private void btnTampilkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTampilkanActionPerformed
+        tampilkan();
+    }//GEN-LAST:event_btnTampilkanActionPerformed
 
-    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
-        load();
-    }//GEN-LAST:event_btnRefreshActionPerformed
+    private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
+        cetak();
+    }//GEN-LAST:event_btnCetakActionPerformed
 
-    public void load() {
+    /**
+     * Ambil data pembelian. Jika tanggal kosong = semua data,
+     * jika diisi = difilter berdasarkan rentang tanggal.
+     */
+    private List<Pembelian> ambilData() throws Exception {
+        String dari = txtStart.getText().trim();
+        String sampai = txtEnd.getText().trim();
+        if (dari.isEmpty() && sampai.isEmpty()) {
+            return dao.getAll();
+        }
+        Date awal = Date.valueOf(dari);
+        Date akhir = Date.valueOf(sampai);
+        return dao.searchByDate(awal, akhir);
+    }
+
+    /** Tampilkan data ke tabel sebagai preview di panel. */
+    private void tampilkan() {
         tableModel.setRowCount(0);
         try {
-            for (Pembelian p : dao.getAll()) {
-                tableModel.addRow(new Object[]{p.getIdPembelian(), p.getTanggal(), p.getNamaSupplier(), p.getUsername(), p.getTotal()});
+            for (Pembelian p : ambilData()) {
+                tableModel.addRow(new Object[]{p.getIdPembelian(), p.getTanggal(),
+                    p.getNamaSupplier(), p.getUsername(), p.getTotal()});
             }
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, "Format tanggal harus YYYY-MM-DD.");
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Gagal: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Gagal menampilkan data: " + e.getMessage());
         }
     }
 
-    private void filter() {
+    /** Cetak laporan Jasper memakai data yang sama dengan tabel. */
+    private void cetak() {
         try {
-            Date s = Date.valueOf(txtStart.getText().trim());
-            Date e = Date.valueOf(txtEnd.getText().trim());
-            tableModel.setRowCount(0);
-            for (Pembelian p : dao.searchByDate(s, e)) {
-                tableModel.addRow(new Object[]{p.getIdPembelian(), p.getTanggal(), p.getNamaSupplier(), p.getUsername(), p.getTotal()});
+            List<Pembelian> data = ambilData();
+            if (data.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Tidak ada data pembelian untuk dicetak.");
+                return;
             }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Format tanggal: YYYY-MM-DD. " + ex.getMessage());
+            String dari = txtStart.getText().trim();
+            String sampai = txtEnd.getText().trim();
+            String keterangan = (dari.isEmpty() && sampai.isEmpty())
+                    ? "Semua Data Pembelian"
+                    : "Periode: " + dari + " s/d " + sampai;
+
+            Map<String, Object> parameter = new HashMap<>();
+            parameter.put("KETERANGAN", keterangan);
+
+            JasperReportManager.showReportWithCollection("laporan_pembelian", parameter, data);
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, "Format tanggal harus YYYY-MM-DD.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal mencetak laporan: " + e.getMessage());
         }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnFilter;
-    private javax.swing.JButton btnRefresh;
+    private javax.swing.JButton btnCetak;
+    private javax.swing.JButton btnTampilkan;
     private javax.swing.JLabel lblEnd;
+    private javax.swing.JLabel lblInfo;
     private javax.swing.JLabel lblStart;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JScrollPane spTabel;

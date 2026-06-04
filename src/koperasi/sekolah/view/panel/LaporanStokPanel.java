@@ -3,9 +3,12 @@ package koperasi.sekolah.view.panel;
 import koperasi.sekolah.dao.BarangDAO;
 import koperasi.sekolah.model.Barang;
 import koperasi.sekolah.util.TableUtil;
+import koperasi.sekolah.util.JasperReportManager;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class LaporanStokPanel extends javax.swing.JPanel {
 
@@ -18,7 +21,7 @@ public class LaporanStokPanel extends javax.swing.JPanel {
                 "Kode", "Nama", "H.Beli", "H.Jual", "Stok", "Min", "Satuan", "Status Stok", "Status"
         );
         tbl.setModel(tableModel);
-        load();
+        tampilkan();
     }
 
     @SuppressWarnings("unchecked")
@@ -28,12 +31,13 @@ public class LaporanStokPanel extends javax.swing.JPanel {
         lblTitle = new javax.swing.JLabel();
         lblCari = new javax.swing.JLabel();
         txtCari = new javax.swing.JTextField();
-        btnCari = new javax.swing.JButton();
-        btnRefresh = new javax.swing.JButton();
-        btnMenipis = new javax.swing.JButton();
-        btnHabis = new javax.swing.JButton();
+        lblStatus = new javax.swing.JLabel();
+        cmbStatus = new javax.swing.JComboBox<>();
+        btnTampilkan = new javax.swing.JButton();
+        btnCetak = new javax.swing.JButton();
         spTabel = new javax.swing.JScrollPane();
         tbl = new javax.swing.JTable();
+        lblInfo = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
@@ -43,35 +47,28 @@ public class LaporanStokPanel extends javax.swing.JPanel {
 
         lblCari.setText("Cari:");
 
-        btnCari.setText("Cari");
-        btnCari.addActionListener(new java.awt.event.ActionListener() {
+        lblStatus.setText("Status Stok:");
+
+        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua", "Stok Menipis", "Stok Habis" }));
+
+        btnTampilkan.setText("Tampilkan");
+        btnTampilkan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCariActionPerformed(evt);
+                btnTampilkanActionPerformed(evt);
             }
         });
 
-        btnRefresh.setText("Refresh");
-        btnRefresh.addActionListener(new java.awt.event.ActionListener() {
+        btnCetak.setText("Cetak Laporan");
+        btnCetak.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnRefreshActionPerformed(evt);
-            }
-        });
-
-        btnMenipis.setText("Stok Menipis");
-        btnMenipis.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnMenipisActionPerformed(evt);
-            }
-        });
-
-        btnHabis.setText("Stok Habis");
-        btnHabis.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnHabisActionPerformed(evt);
+                btnCetakActionPerformed(evt);
             }
         });
 
         spTabel.setViewportView(tbl);
+
+        lblInfo.setForeground(new java.awt.Color(102, 102, 102));
+        lblInfo.setText("Atur filter lalu Tampilkan untuk preview. Klik Cetak Laporan untuk membuka & export (PDF).");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -81,18 +78,19 @@ public class LaporanStokPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTitle)
+                    .addComponent(lblInfo)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblCari)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(lblStatus)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnCari)
+                        .addComponent(cmbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnRefresh)
+                        .addComponent(btnTampilkan)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnMenipis)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnHabis)
+                        .addComponent(btnCetak)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(spTabel, javax.swing.GroupLayout.DEFAULT_SIZE, 700, Short.MAX_VALUE))
                 .addContainerGap())
@@ -106,85 +104,93 @@ public class LaporanStokPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblCari)
                     .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCari)
-                    .addComponent(btnRefresh)
-                    .addComponent(btnMenipis)
-                    .addComponent(btnHabis))
+                    .addComponent(lblStatus)
+                    .addComponent(cmbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnTampilkan)
+                    .addComponent(btnCetak))
                 .addGap(10, 10, 10)
-                .addComponent(spTabel, javax.swing.GroupLayout.DEFAULT_SIZE, 380, Short.MAX_VALUE)
+                .addComponent(spTabel, javax.swing.GroupLayout.DEFAULT_SIZE, 360, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(lblInfo)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
-        search();
-    }//GEN-LAST:event_btnCariActionPerformed
+    private void btnTampilkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTampilkanActionPerformed
+        tampilkan();
+    }//GEN-LAST:event_btnTampilkanActionPerformed
 
-    private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
-        load();
-    }//GEN-LAST:event_btnRefreshActionPerformed
+    private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
+        cetak();
+    }//GEN-LAST:event_btnCetakActionPerformed
 
-    private void btnMenipisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMenipisActionPerformed
-        loadMenipis();
-    }//GEN-LAST:event_btnMenipisActionPerformed
-
-    private void btnHabisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHabisActionPerformed
-        loadHabis();
-    }//GEN-LAST:event_btnHabisActionPerformed
-
+    /** Tentukan keterangan stok dari jumlah stok dan stok minimum. */
     private String statusStok(Barang b) {
         if (b.getStok() == 0) return "Habis";
         if (b.getStok() <= b.getStokMinimum()) return "Menipis";
         return "Aman";
     }
 
-    private void populate(List<Barang> list) {
+    /** Ambil data barang sesuai filter status stok / pencarian. */
+    private List<Barang> ambilData() throws Exception {
+        String status = (String) cmbStatus.getSelectedItem();
+        if ("Stok Menipis".equals(status)) {
+            return dao.getStokMenipis();
+        }
+        if ("Stok Habis".equals(status)) {
+            return dao.getStokHabis();
+        }
+        String kata = txtCari.getText().trim();
+        return kata.isEmpty() ? dao.getAll() : dao.search(kata);
+    }
+
+    /** Keterangan yang ditampilkan di judul laporan. */
+    private String keteranganFilter() {
+        String status = (String) cmbStatus.getSelectedItem();
+        if ("Stok Menipis".equals(status)) return "Filter: Stok Menipis";
+        if ("Stok Habis".equals(status)) return "Filter: Stok Habis";
+        String kata = txtCari.getText().trim();
+        return kata.isEmpty() ? "Semua Barang" : "Hasil pencarian: " + kata;
+    }
+
+    /** Tampilkan data ke tabel sebagai preview di panel. */
+    private void tampilkan() {
         tableModel.setRowCount(0);
-        for (Barang b : list) {
-            tableModel.addRow(new Object[]{b.getKodeBarang(), b.getNamaBarang(), b.getHargaBeli(), b.getHargaJual(),
-                b.getStok(), b.getStokMinimum(), b.getSatuan(), statusStok(b), b.getStatusBarang()});
+        try {
+            for (Barang b : ambilData()) {
+                tableModel.addRow(new Object[]{b.getKodeBarang(), b.getNamaBarang(), b.getHargaBeli(),
+                    b.getHargaJual(), b.getStok(), b.getStokMinimum(), b.getSatuan(),
+                    statusStok(b), b.getStatusBarang()});
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Gagal menampilkan data: " + e.getMessage());
         }
     }
 
-    public void load() {
+    /** Cetak laporan Jasper memakai data yang sama dengan tabel. */
+    private void cetak() {
         try {
-            populate(dao.getAll());
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Gagal: " + e.getMessage());
-        }
-    }
+            List<Barang> data = ambilData();
+            if (data.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Tidak ada data barang untuk dicetak.");
+                return;
+            }
+            Map<String, Object> parameter = new HashMap<>();
+            parameter.put("KETERANGAN", keteranganFilter());
 
-    private void search() {
-        try {
-            String kw = txtCari.getText().trim();
-            populate(kw.isEmpty() ? dao.getAll() : dao.search(kw));
+            JasperReportManager.showReportWithCollection("laporan_stok", parameter, data);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Gagal: " + e.getMessage());
-        }
-    }
-
-    private void loadMenipis() {
-        try {
-            populate(dao.getStokMenipis());
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Gagal: " + e.getMessage());
-        }
-    }
-
-    private void loadHabis() {
-        try {
-            populate(dao.getStokHabis());
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Gagal: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Gagal mencetak laporan: " + e.getMessage());
         }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCari;
-    private javax.swing.JButton btnHabis;
-    private javax.swing.JButton btnMenipis;
-    private javax.swing.JButton btnRefresh;
+    private javax.swing.JButton btnCetak;
+    private javax.swing.JButton btnTampilkan;
+    private javax.swing.JComboBox<String> cmbStatus;
     private javax.swing.JLabel lblCari;
+    private javax.swing.JLabel lblInfo;
+    private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JScrollPane spTabel;
     private javax.swing.JTable tbl;
